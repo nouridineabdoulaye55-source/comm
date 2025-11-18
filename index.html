@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduPlus - Plateforme d'Éducation en Ligne</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #667eea;
+        --secondary: #764ba2;
+        --accent: #f093fb;
+        --dark: #2d3748;
+        --light: #f7fafc;
+        --success: #48bb78;
+        --warning: #ed8936;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+
+      /* Navigation */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .navbar.scrolled {
+        background: white;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .btn-nav {
+        padding: 0.6rem 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .btn-nav:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: var(--dark);
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+
+      /* Hero Section */
+      .hero {
+        margin-top: 80px;
+        min-height: 90vh;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+        animation: moveBackground 20s linear infinite;
+      }
+
+      @keyframes moveBackground {
+        0% {
+          transform: translate(0, 0);
+        }
+
+        100% {
+          transform: translate(100px, 100px);
+        }
+      }
+
+      .hero-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-text h1 {
+        font-size: 3.5rem;
+        color: white;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero-text p {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 2rem;
+        animation: fadeInUp 1s ease 0.2s;
+        animation-fill-mode: both;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        animation: fadeInUp 1s ease 0.4s;
+        animation-fill-mode: both;
+      }
+
+      .btn {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: white;
+        color: var(--primary);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-image {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .hero-image svg {
+        width: 100%;
+        height: auto;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      /* Stats Section */
+      .stats {
+        background: white;
+        padding: 4rem 2rem;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .stats-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        text-align: center;
+      }
+
+      .stat-item {
+        padding: 2rem;
+        transition: transform 0.3s;
+        color: #ed8936;
+      }
+
+      .stat-item:hover {
+        transform: translateY(-10px);
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: #666;
+        font-size: 1.1rem;
+      }
+
+      /* Features Section */
+      .features {
+        padding: 6rem 2rem;
+        background: var(--light);
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        color: var(--dark);
+        margin-bottom: 1rem;
+      }
+
+      .section-header p {
+        font-size: 1.2rem;
+        color: #666;
+      }
+
+      .features-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+      }
+
+      .feature-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .feature-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      div.stat-number {
+        color: #ed8936;
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin-bottom: 1rem;
+      }
+
+      .feature-card p {
+        color: #666;
+        line-height: 1.8;
+      }
+
+      /* Courses Section */
+      .courses {
+        padding: 6rem 2rem;
+        background: white;
+      }
+
+      .courses-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .course-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .course-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .course-image {
+        height: 200px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+      }
+
+      .course-content {
+        padding: 1.5rem;
+      }
+
+      .course-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .course-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .course-title {
+        font-size: 1.3rem;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .course-desc {
+        color: #666;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+      }
+
+      .course-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+      }
+
+      .course-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary);
+      }
+
+      .btn-course {
+        padding: 0.6rem 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .btn-course:hover {
+        transform: translateX(5px);
+      }
+
+      /* Testimonials */
+      .testimonials {
+        padding: 6rem 2rem;
+        background: var(--light);
+      }
+
+      .testimonials-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .quote-icon {
+        font-size: 3rem;
+        color: var(--primary);
+        opacity: 0.2;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+      }
+
+      .testimonial-text {
+        color: #666;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+        line-height: 1.8;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .author-info h4 {
+        color: var(--dark);
+        margin-bottom: 0.2rem;
+      }
+
+      .author-info p {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      /* CTA Section */
+      .cta {
+        padding: 6rem 2rem;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        text-align: center;
+        color: white;
+      }
+
+      .cta h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .cta p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      .footer {
+        background: #1a202c;
+        color: white;
+        padding: 4rem 2rem 2rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 1rem;
+        color: white;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-section a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-section a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-links a {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .social-links a:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      /* Responsive */
+      @media (max-width: 968px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .hero-text h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-image {
+          display: none;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+      }
+
+      div.course-meta {
+        margin-top: 30px;
+      }
+
+      div.r img {
+        width: 100%;
+        flex-direction: column;
+        object-fit: contain;
+        border-radius: 50px;
+      }
+
+      @media (max-width: 768px) {
+        .section-header h2 {
+          font-size: 2rem;
+        }
+
+        .hero-text h1 {
+          font-size: 2rem;
+        }
+
+        .hero-text p {
+          font-size: 1.1rem;
+        }
+      }
+
+      div.hero-content {
+        background-image: url(image/h11.webp);
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        background-position: center;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <img src="image/h10.webp" style="width: 60px; border-radius: 100%" />
+          <span style="color: #ed8936; font-size: 30px">EduPlus </span>
+        </div>
+        <div class="nav-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#cours">Cours</a>
+          <a href="#fonctionnalites">Fonctionnalités</a>
+          <a href="#temoignages">Témoignages</a>
+          <a href="register.html">Contact</a>
+          <button class="btn-nav">Commencer</button>
+        </div>
+        <div class="menu-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Apprenez à votre rythme, excellez dans vos études</h1>
+          <p>
+            Rejoignez des milliers d'élèves qui transforment leur apprentissage
+            avec notre plateforme éducative innovante.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary">Commencer gratuitement</button>
+            <button class="btn btn-outline">Découvrir les cours</button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="250" cy="250" r="200" fill="rgba(255,255,255,0.1)" />
+            <circle cx="250" cy="250" r="150" fill="rgba(255,255,255,0.15)" />
+            <circle cx="250" cy="250" r="100" fill="rgba(255,255,255,0.2)" />
+            <text
+              x="250"
+              y="270"
+              text-anchor="middle"
+              fill="white"
+              font-size="100"
+            >
+              🎓
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number"><span>15,000+</span></div>
+          <div class="stat-label">Élèves actifs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Cours disponibles</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Taux de réussite</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">Professeurs experts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="fonctionnalites">
+      <div class="section-header">
+        <h2>Pourquoi choisir EduPlus ?</h2>
+        <p>Des fonctionnalités conçues pour votre réussite</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <h3>Apprentissage personnalisé</h3>
+          <p>
+            Des parcours adaptés à votre niveau et vos objectifs pour une
+            progression optimale.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📚</span>
+          <h3>Ressources illimitées</h3>
+          <p>
+            Accédez à une bibliothèque complète de cours, exercices et supports
+            pédagogiques.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">👨‍🏫</span>
+          <h3>Professeurs experts</h3>
+          <p>
+            Apprenez avec des enseignants qualifiés et passionnés par la
+            transmission du savoir.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📊</span>
+          <h3>Suivi de progression</h3>
+          <p>
+            Visualisez votre évolution avec des statistiques détaillées et des
+            rapports personnalisés.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🏆</span>
+          <h3>Certifications</h3>
+          <p>
+            Obtenez des certificats reconnus pour valoriser vos compétences
+            acquises.
+          </p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💬</span>
+          <h3>Communauté active</h3>
+          <p>
+            Échangez avec d'autres élèves et partagez vos connaissances dans nos
+            forums.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="cours">
+      <div class="section-header">
+        <div class="r">
+          <div><img src="image/h9.webp  " /></div>
+        </div>
+        <h2>Nos cours populaires</h2>
+        <p>Découvrez nos programmes les plus demandés</p>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-image"><img src="image/p9.webp" alt="" /></div>
+          <div class="course-content">
+            <div class="course-meta">
+              <span>⏱️ 12 semaines</span>
+              <span>👥 2,500 élèves</span>
+            </div>
+            <h3 class="course-title">Sciences Physiques - Terminale</h3>
+            <p class="course-desc">
+              Maîtrisez les concepts fondamentaux de la physique et de la chimie
+              pour exceller au bac.
+            </p>
+            <div class="course-footer">
+              <span class="course-price">Gratuit</span>
+              <a href="register.html" class="btn-course">S'inscrire →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-image"><img src="image/p3.webp" alt="" /></div>
+          <div class="course-content">
+            <div class="course-meta">
+              <span>⏱️ 10 semaines</span>
+              <span>👥 3,200 élèves</span>
+            </div>
+            <h3 class="course-title">Mathématiques Avancées</h3>
+            <p class="course-desc">
+              De l'algèbre à l'analyse, développez vos compétences mathématiques
+              de niveau lycée.
+            </p>
+            <div class="course-footer">
+              <span class="course-price">Gratuit</span>
+              <a href="register.html" class="btn-course">S'inscrire →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="lit">
+            <img src="image/p12.webp" style="width: 100%" />
+          </div>
+          <div class="course-content">
+            <div class="course-meta">
+              <span>⏱️ 8 semaines</span>
+              <span>👥 1,800 élèves</span>
+            </div>
+            <h3 class="course-title">Français & Littérature</h3>
+            <p class="course-desc">
+              Perfectionnez votre expression écrite et orale, analysez les
+              grandes œuvres littéraires.
+            </p>
+            <div class="course-footer">
+              <span class="course-price">Gratuit</span>
+              <a href="register.html" class="btn-course">S'inscrire →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="temoignages">
+      <div class="section-header">
+        <h2>Ce que disent nos élèves</h2>
+        <p>Des témoignages qui nous inspirent chaque jour</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <span class="quote-icon">"</span>
+          <p class="testimonial-text">
+            Grâce à EduPlus, j'ai pu améliorer mes notes de manière
+            significative. Les cours sont clairs et les professeurs toujours
+            disponibles pour répondre à mes questions.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AM</div>
+            <div class="author-info">
+              <h4>Aminata Diallo</h4>
+              <p>Terminale S</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="quote-icon">"</span>
+          <p class="testimonial-text">
+            Une plateforme exceptionnelle ! J'apprécie particulièrement le suivi
+            personnalisé et les exercices interactifs qui rendent
+            l'apprentissage vraiment agréable.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">KT</div>
+            <div class="author-info">
+              <h4>Kofi Mensah</h4>
+              <p>Première L</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="quote-icon">"</span>
+          <p class="testimonial-text">
+            Les ressources sont excellentes et très bien structurées. J'ai enfin
+            trouvé une méthode d'apprentissage qui me convient parfaitement.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">FA</div>
+            <div class="author-info">
+              <h4>Fatoumata Sow</h4>
+              <p>Seconde</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <h2>Prêt à transformer votre apprentissage ?</h2>
+      <p>
+        Rejoignez notre communauté et commencez votre parcours vers l'excellence
+        dès aujourd'hui
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary">Créer un compte gratuit</button>
+        <button class="btn btn-outline">
+          <a href=""></a>Explorer les cours
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>📚 EduPlus</h3>
+          <p>
+            Votre partenaire pour la réussite scolaire et l'excellence
+            académique.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Liens rapides</h3>
+          <ul>
+            <li><a href="#">À propos</a></li>
+            <li><a href="#">Nos cours</a></li>
+            <li><a href="#">Professeurs</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="#">Centre d'aide</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Conditions d'utilisation</a></li>
+            <li><a href="#">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <ul>
+            <li>contact@eduplus.com</li>
+            <li>+228 93734052</li>
+            <li>Lomé, Togo</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
